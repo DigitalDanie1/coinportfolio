@@ -12,7 +12,7 @@ const service=new DataService({cacheDir:path.join(ROOT,'.data')});
 await service.restore();
 // Sync storage: Upstash when env is set, otherwise a local file store under .data/ (dev only).
 const syncStore=storeFromEnv()||new FileStore(path.join(ROOT,'.data','sync'));
-const publicFiles=new Map([['/','index.html'],['/index.html','index.html'],['/position-tools.js','position-tools.js'],['/auto-sync.js','auto-sync.js'],['/sync-core.js','sync-core.js'],['/sync-client.js','sync-client.js'],['/journal-view.js','journal-view.js'],['/dex-imports.js','dex-imports.js'],['/farming-pairs.js','farming-pairs.js'],['/oi-strategies.js','oi-strategies.js'],['/gap-strategies.js','gap-strategies.js'],['/farming-extras.js','farming-extras.js'],['/arb-research.js','arb-research.js'],['/refinement.css','refinement.css'],['/sector-chart.js','sector-chart.js'],['/compare-chart.js','compare-chart.js'],['/bubble-chart.js','bubble-chart.js'],
+const publicFiles=new Map([['/','index.html'],['/index.html','index.html'],['/legacy.html','legacy.html'],['/terminal.css','terminal.css'],['/terminal.js','terminal.js'],['/terminal-core.js','terminal-core.js'],['/position-tools.js','position-tools.js'],['/auto-sync.js','auto-sync.js'],['/sync-core.js','sync-core.js'],['/sync-client.js','sync-client.js'],['/journal-view.js','journal-view.js'],['/dex-imports.js','dex-imports.js'],['/farming-pairs.js','farming-pairs.js'],['/oi-strategies.js','oi-strategies.js'],['/gap-strategies.js','gap-strategies.js'],['/farming-extras.js','farming-extras.js'],['/arb-research.js','arb-research.js'],['/refinement.css','refinement.css'],['/sector-chart.js','sector-chart.js'],['/compare-chart.js','compare-chart.js'],['/bubble-chart.js','bubble-chart.js'],
   ...['risex.png','truenorth.ico','arcus.png','entropy.png','hello.svg','mnx.ico','pacifica.png','qfex.svg','n1.png','titanx.ico','derpetual.ico','variational.png','robinhood.png','lighter.png'].map(f=>['/logos/'+f,'logos/'+f])]);
 const MIME=new Map([['.js','text/javascript'],['.css','text/css'],['.png','image/png'],['.svg','image/svg+xml'],['.ico','image/x-icon']]);
 const origins=new Set(['null',`http://127.0.0.1:${PORT}`,`http://localhost:${PORT}`]);
@@ -45,7 +45,7 @@ const server=http.createServer(async(req,res)=>{
     if(req.method==='POST'&&url.pathname.startsWith('/api/')){
       if(req.headers['x-portfolio-client']!=='1'){json(403,{error:'Client header required'});return;}
       const input=await body(req);let result;
-      if(url.pathname==='/api/research')result=await research.summary(input.mode==='basis'?'basis':'funding');
+      if(url.pathname==='/api/research')result=input.action==='history'?await research.history(input.symbol,input.range):await research.summary(input.mode==='basis'?'basis':'funding');
       else if(url.pathname==='/api/markets')result=await service.markets(assets(input.coins));
       else if(url.pathname==='/api/chart'){const [asset]=assets([input.asset]);result=await service.chartSources(asset);}
       else if(url.pathname==='/api/news')result=await service.newsBatch(newsAssets(input.assets));

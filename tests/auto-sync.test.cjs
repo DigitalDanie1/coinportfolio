@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
-const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'legacy.html'),'utf8');
 const nodes=new Map(),storage=new Map();
 const el=id=>{if(!nodes.has(id))nodes.set(id,{value:'',checked:false,children:[],handlers:{},innerHTML:'',textContent:'',addEventListener(type,fn){this.handlers[type]=fn},matches(){return false}});return nodes.get(id)};
 const ctx=vm.createContext({console,URL,Date,AbortSignal,location:{protocol:'file:',origin:'null'},window:{addEventListener(){}},setTimeout,setInterval:()=>1,document:{activeElement:null,hidden:false,getElementById:el,querySelectorAll:()=>[],addEventListener(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}});

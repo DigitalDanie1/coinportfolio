@@ -1,3 +1,18 @@
+# Folio — 나의 투자 워크스페이스
+
+2026-12-03: 메인 프런트엔드를 전면 교체했습니다. 새 `index.html`은 독립된 `terminal.css`, `terminal-core.js`, `terminal.js`를 사용하며 이전 레이아웃·스크립트를 로드하지 않습니다.
+
+- 다크/라이트 워크스페이스, 시장 티커, 실제 시계열 차트, 관심 자산 구성, 검색·정렬·즐겨찾기
+- 관심 종목의 수량·평단·Thesis·Conviction을 오른쪽 패널에서 관리
+- PerpDexList / ArbVar 스캐너와 정산 주기·왕복 비용을 반영한 펀딩 계산
+- 시장 시나리오·원칙·복기, 손실 예산으로 수량을 계산하는 거래 계획
+- 기존 localStorage 키와 동기화 규약 유지. 거래 계획·화면 환경은 별도 로컬 저장 및 전체 JSON 백업에 포함
+- 기존 옵션·파밍·지갑 기능은 `legacy.html`에 보존. 설정에서 접근 가능하며 이전 기록과 같은 저장소 사용
+
+디자인 근거는 `DESIGN.md`. 새 로직 검증: `node --test tests/terminal.test.cjs tests/research-service.test.mjs`. 기존 프런트엔드 회귀 테스트는 보존된 `legacy.html`을 대상으로 실행합니다.
+
+---
+
 # 코인 포트폴리오
 
 관심 종목의 시세·차트·뉴스를 자동으로 갱신하고, 보유 수량·Thesis·Conviction은 브라우저에만 저장하는 개인용 포트폴리오 트래커입니다.
