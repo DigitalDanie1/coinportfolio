@@ -196,6 +196,7 @@ tr{animation:fadeIn .25s ease both}
   </div>
   <div class="workspace-nav-label">분석</div>
   <div class="workspace-nav-items">
+    <button type="button" data-trading-desk onclick="openTradingDesk()">시장 · 트레이딩</button>
     <button type="button" data-workspace="sector" onclick="setWorkspaceView('sector')">섹터 비교</button>
     <button type="button" data-workspace="compare" onclick="setWorkspaceView('compare')">Compare</button>
     <button type="button" data-workspace="bubble" onclick="setWorkspaceView('bubble')">Bubble</button>
@@ -1526,6 +1527,7 @@ async function refresh() { await loadData(); updateClock(); }
 <script src="oi-strategies.js"></script>
 <script src="gap-strategies.js"></script>
 <script src="farming-extras.js"></script>
+<script src="arb-research.js"></script>
 <script src="sector-chart.js"></script>
 <script src="compare-chart.js"></script>
 <script src="bubble-chart.js"></script>
